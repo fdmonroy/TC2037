@@ -56,7 +56,7 @@ Las potencias son todas las combinaciones posibles de cierto $\Sigma$ de $n$ ele
 
 En la figura arriba en el último renglón, los números negros son $x$, que vienen de $\Sigma$ (1d arr), y los dos rojos son $y$, que vienen de $\Sigma^2$ (2d arr).
 
-$\emptyset \ne \epsilon$, el conjunto vació no es lo mismo a la palabra vacía. $x\epsilon=x$, es como el elemento neutro de la multiplicación. Por eso es que $\Sigma^0={\epsilon}$.
+$\emptyset \ne \epsilon$, el conjunto vacío no es lo mismo a la palabra vacía. $x\epsilon=x$, es como el elemento neutro de la multiplicación. Por eso es que $\Sigma^0={\epsilon}$.
 
 Cuantos elementos hay en $\Sigma^{100}$?
 
@@ -81,13 +81,9 @@ Cuaderno
 Un autómata finito determinista (DFA) es una quíntupla. La definición formal es $M=(Q,\Sigma,\delta,q,F)$. Algoritmos definidos formalmente.
 
 - $Q$: estado de la máquina
-
 - $\Sigma$: alfabeto
-
-- $\delta$: dado un estado y un símbolo del alfabeto, es una función que toma ambos y te dice a donde ir
-
+- $\delta$: dado un estado y un símbolo del alfabeto, función que toma ambos y te dice a donde ir
 - $q\in Q$: estado inicial
-
 - $F\subseteq Q$: donde es viable que la maquina reconozca una palabra en el lenguaje
 
 Siempre debemos tener n x m transiciones cuando tenemos n estados y m símbolos debido a $\delta=Q\times \Sigma\rightarrow Q$.
