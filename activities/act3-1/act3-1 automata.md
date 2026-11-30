@@ -162,6 +162,7 @@ s3:1>s4
 ## 3
 
 Primera parte
+
 ```
 #states
 s0
@@ -184,6 +185,7 @@ s2:1>s2
 ```
 
 Completo
+
 ```
 #states
 s0

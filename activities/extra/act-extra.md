@@ -1,15 +1,17 @@
-
 # Actividad Extra
-#### Fernando Daniel Monroy Sánchez
-#### A01750536
 
-#### Eugenio Mejía
+## Fernando Daniel Monroy Sánchez
 
-#### A01412143
+## A01750536
+
+## Eugenio Mejía
+
+## A01412143
 
 ---
 
 $L_4=\{a^ib^jc^{ij}|ij\geq1\}$
+
 ![](assets/Pasted%20image%2020240428210809.png)
 
 Profe, puede hacer la simulación de este ejercicio con el siguiente código en la siguiente liga: https://turingmachine.io/

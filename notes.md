@@ -28,7 +28,7 @@ Producto cartesiano entre dos conjuntos es la multiplicación cartesiana entre d
 
 Conjunto potencia: conjunto que contiene todos los subconjuntos de cierto conjuntos. Su tamaño se denota por $|P(A)|=2^{|A|}$.
 
-Relaciones y funciones: una relación es un subconjunto dentro del producto cartesiano entre dos conjuntos. Por ejemplo, la relación $\le$ es una relación sobre $\mathbb{N}\times\mathbb{N}$, es decir, la relación entre el primer conjunto con el segundo. Se puede escribir como: $\le\subseteq\mathbb{N}^2$, ya que una relación es un subconjunto. 
+Relaciones y funciones: una relación es un subconjunto dentro del producto cartesiano entre dos conjuntos. Por ejemplo, la relación $\le$ es una relación sobre $\mathbb{N}\times\mathbb{N}$, es decir, la relación entre el primer conjunto con el segundo. Se puede escribir como: $\le\subseteq\mathbb{N}^2$, ya que una relación es un subconjunto.
 
 Una función depende de que a toda $x$ existe una única $f(x)$, es decir, para todo elemento en el dominio existe un único valor para él en el co-dominio. Para una relación esto no es necesario, y por eso una relación no es lo mismo que una función.
 
@@ -48,9 +48,9 @@ Simetría: si todas las tuplas vistas al revés se encuentran en la relación.
 
 Un alfabeto $\Sigma$ es un conjunto finito de símbolos. Por ejemplo, el alfabeto en español: $\Sigma_{español}=\{a,b,c,\ldots,ñ,\ldots,x,y,z\}$
 
-La potencia de un alfabeto se define recursivamente a partir de sus anteriores potencias. El caso base es un alfabeto de tamaño 1, pues su único símbolo es su potencia. 
+La potencia de un alfabeto se define recursivamente a partir de sus anteriores potencias. El caso base es un alfabeto de tamaño 1, pues su único símbolo es su potencia.
 
-Las potencias son todas las combinaciones posibles de cierto $\Sigma$ de $n$ elementos (que es un número entero positivo  $n\in\mathbb{Z^+}$).
+Las potencias son todas las combinaciones posibles de cierto $\Sigma$ de $n$ elementos (que es un número entero positivo $n\in\mathbb{Z^+}$).
 
 ![](assets/5cefd4846630e2b44b0fc3b6cf0ddcb1d28d6b59.JPG)
 
@@ -68,7 +68,7 @@ $\Sigma^{*}$ es lo mismo pero desde el cero, es decir, también contiene el conj
 
 Dos palabras $w_1$ y $w_2$ son iguales si para todo carácter contenido en una palabra la primera palabra $w_1$ está en la misma posición que en la segunda palabra $w_2$.
 
-Una palabra es una concatenación de otras palabras contenidas en $\Sigma^{*}$. 
+Una palabra es una concatenación de otras palabras contenidas en $\Sigma^{*}$.
 
 ![](assets/2024-02-20-14-18-44-image.png)
 
@@ -118,9 +118,9 @@ Teorema para poder intercambiar de NFA a DFA
 
 Los lenguajes regulares son reconocidos por lenguajes deterministas, que a su vez a otros no deterministas.
 
-Se definen primero los estados dentro del diagrama. Estos estados 
+Se definen primero los estados dentro del diagrama. Estos estados
 
-En algún momento llegamos a nuestra tabla de $\delta$ para el nuevo DFA. 
+En algún momento llegamos a nuestra tabla de $\delta$ para el nuevo DFA.
 
 Ver este video para entender:
 
@@ -164,9 +164,9 @@ donde
 - $S$ es la variable inicial, a fuerzas es no terminal, por lo que $S\in V$.
 - $R$ son las reglas de derivación
 
-Las gramáticas libres de contexto son generadores de lenguajes, mientras que con los DFAs reconocemos lenguajes. 
+Las gramáticas libres de contexto son generadores de lenguajes, mientras que con los DFAs reconocemos lenguajes.
 
-Para todo lenguaje regular se puede generar una gramática  libre de contexto, pero no toda G.L.C puede ser convertida en un lenguaje regular. Un ejemplo de esto es el lenguaje:
+Para todo lenguaje regular se puede generar una gramática libre de contexto, pero no toda G.L.C puede ser convertida en un lenguaje regular. Un ejemplo de esto es el lenguaje:
 
 $L=\{a^nb^n|n\in\mathbb{N}\}$.
 
@@ -341,12 +341,11 @@ Por ejemplo:
 
 Algo interesante que se ve arriba es que realmente la función que hace toda la lógica recursiva es la función anidada `iter`. La función de afuera `enlist` es solo como un wrapper que llama a `iter` con cierta condición inicial y con cierto input inicial.
 
-
 ## Sesión \#24
 
 Una vez que se utiliza un hilo muere a menos de que se especifica que se dividan, corran en paralelo y después converjan en uno.
 
-En computación, programación concurrente y paralela no necesariamente significan lo mismo, por la manera en que este paralelismo se implementa. 
+En computación, programación concurrente y paralela no necesariamente significan lo mismo, por la manera en que este paralelismo se implementa.
 
 Hace décadas, se implementaba un pseudoparalelismo, donde un único procesador "comparte" su tiempo de procesamiento entre múltiples tareas, dando la ilusión de paralelismo. A esto se le conoce como **concurrencia**. Puede implementarse de esta manera o en paralelismo verdadero. Lo importante, es que **un programa es concurrente si tiene más de un contexto en ejecución** (más de una tarea que se quiere hacer).
 
@@ -354,17 +353,16 @@ Diferente a esta concurrencia, **paralelismo** es cuando sí existen fisicamente
 
 Algunos algoritmos tienen cierto máximo porcentaje $\rho$ de cuánto se pueden beneficiar del paralelismo, así que no necesariamente $n \rightarrow \infty$ ($n$ procesadores) significa tener un factor de speedup.
 
-Problema de concurrencia es que introduce no determinismo y dependencia de la velocidad de ejecución. 
+Problema de concurrencia es que introduce no determinismo y dependencia de la velocidad de ejecución.
 
 **Race conditions** pasan porque si un proceso que modifica / utiliza un mismo recurso se ejecuta en concurrencia, ambos procesos "corren" a acabar el proceso antes que el otro, pero solo el resultado de aquél que lo termina segundo es el que permanece. Las variables atómicas se aseguran de que todo o nada se modifique (como un sql txn).
 
 ## Sesión \#25
 
-Para evitar condiciones de carrera se usan semáforos, monitores y mutex. En Go, nada más se tienen mutex (**mutual exclusion**). La región entre  `mutex.Lock()` y `mutex.Unlock()` es una región crítica. Si un hilo se queda parado o cambia de contexto (por ejemplo, ejecuta una acción concurrente de Spotify) justo en mientras está en este proceso y otro hilo entra a realizarlo mientras el otro no está, va a ver una corrupción de datos. Lo que hace es colocar un candado, un seguro, para que solamente se desbloquee la información o proceso hasta que termine de leer la parte crítica.
+Para evitar condiciones de carrera se usan semáforos, monitores y mutex. En Go, nada más se tienen mutex (**mutual exclusion**). La región entre `mutex.Lock()` y `mutex.Unlock()` es una región crítica. Si un hilo se queda parado o cambia de contexto (por ejemplo, ejecuta una acción concurrente de Spotify) justo en mientras está en este proceso y otro hilo entra a realizarlo mientras el otro no está, va a ver una corrupción de datos. Lo que hace es colocar un candado, un seguro, para que solamente se desbloquee la información o proceso hasta que termine de leer la parte crítica.
 
 Si se nos olvida colocar `mutex.Unlock` vamos a tener un deadlock, es decir, que alguien agarro el recurso y ya no lo quiere soltar por lo que ya nadie puede ingresar a este.
 
 ## Sesión \#26
 
 Problema de los filósofos y Problema del lector escritor
-
